@@ -15,7 +15,7 @@ class Scanner {
     private int line = 1;
     private static final Map<String, TokenType> keywords;
 
-    static = {
+    static {
         keywords = new HashMap<>();
         keywords.put("and", AND);
         keywords.put("class", CLASS);
@@ -117,11 +117,12 @@ class Scanner {
         }
         if(isAtEnd()){
             Lox.error(line,"Unterminated string.");
+            return;
         }
 
         advance();
 
-        String value = source.substring(start+1,current+1);
+        String value = source.substring(start + 1, current - 1);
         addToken(STRING,value);
     }
 
@@ -153,7 +154,7 @@ class Scanner {
     }
 
     private boolean isDigit(char c){
-        return c>=-'0' && c<='9';
+        return c >= '0' && c <= '9';
     }
 
     private boolean isAlpha(char c){
